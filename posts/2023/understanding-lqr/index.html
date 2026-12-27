@@ -1,442 +1,68 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
-<meta name="color-scheme" content="light dark"><meta property="og:url" content="https://steveshao.com/posts/2023/understanding-lqr/">
-  <meta property="og:site_name" content="Hongzhang Shao">
-  <meta property="og:title" content="Understanding Linear Quadratic Regulator (LQR) in the Context of Markov Decision Processes (MDP)">
-  <meta property="og:locale" content="en">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2023-11-27T00:00:00+00:00">
-    <meta property="article:modified_time" content="2024-12-05T21:18:18-06:00">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Understanding Linear Quadratic Regulator (LQR) in the Context of Markov Decision Processes (MDP) | Hongzhang Shao</title>
-<link rel="icon" href="/favicon.png" >
-<link rel="manifest" href="/manifest.json">
+<meta name="description" content="The linear quadratic regulator read as a Markov decision process: states, costs, the Bellman equation and the Riccati equation.">
+<link rel="icon" href="../../../favicon.png">
+<link rel="stylesheet" href="../../../house/house.css?v=d1600bf7">
+<script type="module" blocking="render" src="../../../house/first-light.js?v=d1600bf7"></script>
+<script type="module" src="../../../house/main.js?v=d1600bf7"></script>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/reading-regular.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/pixel-latin.woff2">
+<link rel="preload" as="style" href="../../../house/books.css?v=d1600bf7">
+<link rel="preload" as="style" href="../../../house/stops.css?v=d1600bf7">
 <link rel="canonical" href="https://steveshao.com/posts/2023/understanding-lqr/">
-<link rel="stylesheet" href="/book.min.25da945b89df400cc5b93dc779decc241b104c950d0a442b08b14587a18fd67b.css" integrity="sha256-JdqUW4nfQAzFuT3Hed7MJBsQTJUNCkQrCLFFh6GP1ns=" crossorigin="anonymous">
-      <script async src="https://www.googletagmanager.com/gtag/js?id=G-YB0YXQWTP1"></script>
-      <script>
-        var doNotTrack = false;
-        if ( false ) {
-          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
-          var doNotTrack = (dnt == "1" || dnt == "yes");
-        }
-        if (!doNotTrack) {
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', 'G-YB0YXQWTP1');
-        }
-      </script><!--
-Made with Book Theme
-https://github.com/alex-shpak/hugo-book
--->
-  
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hongzhang Shao">
+<meta property="og:title" content="Understanding Linear Quadratic Regulator (LQR) in the Context of Markov Decision Processes (MDP) | Hongzhang Shao">
+<meta property="og:description" content="The linear quadratic regulator read as a Markov decision process: states, costs, the Bellman equation and the Riccati equation.">
+<meta property="og:url" content="https://steveshao.com/posts/2023/understanding-lqr/">
+<meta property="og:image" content="https://steveshao.com/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" href="https://steveshao.com/posts/index.xml">
 </head>
-<body dir="ltr">
-  <input type="checkbox" class="hidden toggle" id="menu-control" />
-  <input type="checkbox" class="hidden toggle" id="toc-control" />
-  <main class="container flex">
-    <aside class="book-menu">
-      <div class="book-menu-content">
-        
-  <nav>
-<h2 class="book-brand">
-  <a class="flex align-center" href="/"><span>Hongzhang Shao</span>
-  </a>
-</h2>
-
-
-
-
-  
-
-
-
-  
-    
-  
-
-
-
-<ul class="book-languages">
-  <li>
-    <input type="checkbox" id="languages" class="toggle" checked />
-    <label for="languages" class="flex justify-between">
-      <a role="button" class="flex align-center">
-        <img src="/svg/translate.svg" class="book-icon" alt="Languages" />
-        English
-      </a>
-    </label>
-
-    <ul>
-      
-      <li>
-        <a href="/zh/">
-          中文
-        </a>
-      </li>
-      
-    </ul>
-  </li>
-</ul>
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-  <ul>
-    
-      
-        <li>
-          
-  
-  
-
-  
-    <span>-----</span>
-  
-
-          
-  <ul>
-    
-  </ul>
-
-        </li>
-      
-    
-      
-        <li class="book-section-flat" >
-          
-  
-  
-
-  
-    <a href="/docs/projects/" class="">Projects</a>
-  
-
-          
-  <ul>
-    
-  </ul>
-
-        </li>
-      
-    
-      
-        <li class="book-section-flat" >
-          
-  
-  
-
-  
-    <a href="/docs/toolbox/" class="">Toolbox</a>
-  
-
-          
-  <ul>
-    
-  </ul>
-
-        </li>
-      
-    
-      
-        <li class="book-section-flat" >
-          
-  
-  
-
-  
-    <a href="/docs/research/" class="">Research</a>
-  
-
-          
-  <ul>
-    
-  </ul>
-
-        </li>
-      
-    
-  </ul>
-
-
-
-
-
-
-
-
-
-
-  
-<ul>
-  
-  <li>
-    <a href="https://github.com/Steve-Shao"  target="_blank" rel="noopener">
-        Github
-      </a>
-  </li>
-  
-  <li>
-    <a href="https://scholar.google.com/citations?user=WpM1SiwAAAAJ&amp;hl"  target="_blank" rel="noopener">
-        Scholar
-      </a>
-  </li>
-  
-  <li>
-    <a href="https://www.linkedin.com/in/hongzhangshao/"  target="_blank" rel="noopener">
-        LinkedIn
-      </a>
-  </li>
-  
-  <li>
-    <a href=""  target="_blank" rel="noopener">
-        ​
-      </a>
-  </li>
-  
-  <li>
-    <a href="/posts/"  >
-        All Blog Posts
-      </a>
-  </li>
-  
-</ul>
-
-
-
-
-
-
+<body>
+<nav>
+<a href="../../../">Hongzhang Shao</a>
+<a href="../../">Notes</a>
 </nav>
-
-
-
-
-  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
-
-
- 
-      </div>
-    </aside>
-
-    <div class="book-page">
-      <header class="book-header">
-        
-  <div class="flex align-center justify-between">
-  <label for="menu-control">
-    <img src="/svg/menu.svg" class="book-icon" alt="Menu" />
-  </label>
-
-  <h3>Understanding Linear Quadratic Regulator (LQR) in the Context of Markov Decision Processes (MDP)</h3>
-
-  <label for="toc-control">
-    
-    <img src="/svg/toc.svg" class="book-icon" alt="Table of Contents" />
-    
-  </label>
-</div>
-
-
-  
-  <aside class="hidden clearfix">
-    
-  
-<nav id="TableOfContents">
-  <ul>
-    <li>
-      <ul>
-        <li><a href="#deterministic-system">Deterministic System:</a></li>
-      </ul>
-    </li>
-  </ul>
-</nav>
-
-
-
-  </aside>
-  
- 
-      </header>
-
-      
-      
-<article class="markdown book-post">
-  <h2>
-    Understanding Linear Quadratic Regulator (LQR) in the Context of Markov Decision Processes (MDP)
-  </h2>
-  
-  <div class="flex align-center text-small book-post-date">
-    <img src="/svg/calendar.svg" class="book-icon " alt="" />
-    <span>2023-11-27</span>
-  </div>
-
-
-
-  
-  <div class="text-small">
-    
-      <a href="/categories/Math/">Math</a>
-  </div>
-  
-
-  
-
-
-  <div class="book-post-content"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
-<script>
-    document.addEventListener("DOMContentLoaded", function() {
-        renderMathInElement(document.body, {
-            delimiters: [
-                {left: "$$", right: "$$", display: true},
-                {left: "$", right: "$", display: false}
-            ]
-        });
-    });
-</script>
-<h2 id="deterministic-system">
-  Deterministic System:
-  <a class="anchor" href="#deterministic-system">#</a>
-</h2>
+<main>
+<h1>Understanding Linear Quadratic Regulator (LQR) in the Context of Markov Decision Processes (MDP)</h1>
+<p><time>2023-11-27</time></p>
+<h2 id="deterministic-system">Deterministic System:</h2>
 <ul>
-<li><strong>States</strong>: $x_{t}$ (the state of the system at time $t$)</li>
-<li><strong>Actions</strong>: $u_{t}$ (the control input at time $t$)</li>
-<li><strong>Transition Dynamics</strong>:
-$$
-x_{t+1} = Ax_{t} + Bu_{t}
-$$</li>
-<li><strong>Cost Function</strong> (at time $t$): $c(x_{t}, u_{t}) = x_{t}^{\top} Q x_{t} + u_{t}^{\top} R u_{t}$
+<li><strong>States</strong>: <math><semantics><mrow><msub><mi>x</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">x_{t}</annotation></semantics></math> (the state of the system at time <span><math><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math>)</span></li>
+<li><strong>Actions</strong>: <math><semantics><mrow><msub><mi>u</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">u_{t}</annotation></semantics></math> (the control input at time <span><math><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math>)</span></li>
+<li><strong>Transition Dynamics</strong>: <math display="block"><semantics><mrow><msub><mi>x</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>A</mi><msub><mi>x</mi><mi>t</mi></msub><mo>+</mo><mi>B</mi><msub><mi>u</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">x_{t+1} = Ax_{t} + Bu_{t}</annotation></semantics></math></li>
+<li><strong>Cost Function</strong> (at time <span><math><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math>)</span>: <math><semantics><mrow><mi>c</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo separator="true">,</mo><msub><mi>u</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>=</mo><msubsup><mi>x</mi><mi>t</mi><mi mathvariant="normal">⊤</mi></msubsup><mi>Q</mi><msub><mi>x</mi><mi>t</mi></msub><mo>+</mo><msubsup><mi>u</mi><mi>t</mi><mi mathvariant="normal">⊤</mi></msubsup><mi>R</mi><msub><mi>u</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">c(x_{t}, u_{t}) = x_{t}^{\top} Q x_{t} + u_{t}^{\top} R u_{t}</annotation></semantics></math>
 <ul>
-<li>In the context of MDPs, we usually aim to maximize rewards.
-However, in this case, we&rsquo;re minimizing cost, which is essentially the same as maximizing the negative of the cost.</li>
+<li>In the context of MDPs, we usually aim to maximize rewards. However, in this case, we’re minimizing cost, which is essentially the same as maximizing the negative of the cost.</li>
 </ul>
 </li>
-<li><strong>Value Function</strong>: (from time $t$ onward):
+<li><strong>Value Function</strong>: (from time <math><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> onward):
 <ul>
-<li>In MDPs, the value function $V_{t}(x_{t})$ signifies the expected optimal cumulative reward (or cost) from $t$ onward (starting from state $x_{t}$ and following the optimal action sequence onward).
-$$
-V_{t}(x_{t}) = \min_{{u_{t}}} \left[ \sum_{t} c(x_{t}, u_{t}) \right]
-$$</li>
+<li>In MDPs, the value function <math><semantics><mrow><msub><mi>V</mi><mi>t</mi></msub><mo stretchy="false">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V_{t}(x_{t})</annotation></semantics></math> signifies the expected optimal cumulative reward (or cost) from <math><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> onward (starting from state <math><semantics><mrow><msub><mi>x</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">x_{t}</annotation></semantics></math> and following the optimal action sequence onward). <math display="block"><semantics><mrow><msub><mi>V</mi><mi>t</mi></msub><mo stretchy="false">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>=</mo><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mo stretchy="false">{</mo><msub><mi>u</mi><mi>t</mi></msub><mo stretchy="false">}</mo></mrow></munder><mrow><mo fence="true">[</mo><munder><mo>∑</mo><mi>t</mi></munder><mi>c</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo separator="true">,</mo><msub><mi>u</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">V_{t}(x_{t}) = \min_{\{u_{t}\}} \left[ \sum_{t} c(x_{t}, u_{t}) \right]</annotation></semantics></math></li>
 </ul>
 </li>
-<li><strong>The Bellman Equation</strong>: (at time $t$):
+<li><strong>The Bellman Equation</strong>: (at time <span><math><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math>)</span>:
 <ul>
-<li>The Bellman equation provides a recursive relationship for the value function.
-This equation implies that the value of being in state $x_{t}$ and taking the optimal action $u_{t}$ is the immediate cost $c(x_{t}, u_{t})$ plus the value of the subsequent state, $V_{t+1}(Ax_{t} + Bu_{t})$.</li>
-<li>Here, the subsequent state is determined by the current state and action via the system dynamics.
-$$
-V_{t}(x_{t}) = \min_{u_{t}} \left[ c(x_{t}, u_{t}) + V_{t+1}(Ax_{t} + Bu_{t}) \right]
-$$</li>
+<li>The Bellman equation provides a recursive relationship for the value function. This equation implies that the value of being in state <math><semantics><mrow><msub><mi>x</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">x_{t}</annotation></semantics></math> and taking the optimal action <math><semantics><mrow><msub><mi>u</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">u_{t}</annotation></semantics></math> is the immediate cost <math><semantics><mrow><mi>c</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo separator="true">,</mo><msub><mi>u</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">c(x_{t}, u_{t})</annotation></semantics></math> plus the value of the subsequent state, <span><math><semantics><mrow><msub><mi>V</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false">(</mo><mi>A</mi><msub><mi>x</mi><mi>t</mi></msub><mo>+</mo><mi>B</mi><msub><mi>u</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V_{t+1}(Ax_{t} + Bu_{t})</annotation></semantics></math>.</span></li>
+<li>Here, the subsequent state is determined by the current state and action via the system dynamics. <math display="block"><semantics><mrow><msub><mi>V</mi><mi>t</mi></msub><mo stretchy="false">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>=</mo><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><msub><mi>u</mi><mi>t</mi></msub></munder><mrow><mo fence="true">[</mo><mi>c</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo separator="true">,</mo><msub><mi>u</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>+</mo><msub><mi>V</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false">(</mo><mi>A</mi><msub><mi>x</mi><mi>t</mi></msub><mo>+</mo><mi>B</mi><msub><mi>u</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">V_{t}(x_{t}) = \min_{u_{t}} \left[ c(x_{t}, u_{t}) + V_{t+1}(Ax_{t} + Bu_{t}) \right]</annotation></semantics></math></li>
 </ul>
 </li>
 </ul>
-<p>In the infinite horizon scenario, the value function is not explicitly dependent on time $t$, hence we denote it as $V(x)$.
-Thus, the Bellman equation simplifies to:
-$$
-V(x) = \min_{u} \left( x^{\top} Q x + u^{\top} R u + V(Ax + Bu) \right)
-$$</p>
-<p>Assuming a quadratic form for the value function, $V(x) = x^{\top} P x$, and substituting this into the Bellman equation.
-The optimal control law $u^*$ that minimizes the right-hand side of the Bellman equation is then given by:</p>
-<p>$$
-u^* = - (R + B^{\top} P B)^{-1} B^{\top} P A x
-$$</p>
+<p>In the infinite horizon scenario, the value function is not explicitly dependent on time <span><math><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math>,</span> hence we denote it as <span><math><semantics><mrow><mi>V</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V(x)</annotation></semantics></math>.</span> Thus, the Bellman equation simplifies to: <math display="block"><semantics><mrow><mi>V</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mi>u</mi></munder><mrow><mo fence="true">(</mo><msup><mi>x</mi><mi mathvariant="normal">⊤</mi></msup><mi>Q</mi><mi>x</mi><mo>+</mo><msup><mi>u</mi><mi mathvariant="normal">⊤</mi></msup><mi>R</mi><mi>u</mi><mo>+</mo><mi>V</mi><mo stretchy="false">(</mo><mi>A</mi><mi>x</mi><mo>+</mo><mi>B</mi><mi>u</mi><mo stretchy="false">)</mo><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">V(x) = \min_{u} \left( x^{\top} Q x + u^{\top} R u + V(Ax + Bu) \right)</annotation></semantics></math></p>
+<p>Assuming a quadratic form for the value function, <span><math><semantics><mrow><mi>V</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mi mathvariant="normal">⊤</mi></msup><mi>P</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">V(x) = x^{\top} P x</annotation></semantics></math>,</span> and substituting this into the Bellman equation. The optimal control law <math><semantics><mrow><msup><mi>u</mi><mo>∗</mo></msup></mrow><annotation encoding="application/x-tex">u^*</annotation></semantics></math> that minimizes the right-hand side of the Bellman equation is then given by:</p>
+<p><math display="block"><semantics><mrow><msup><mi>u</mi><mo>∗</mo></msup><mo>=</mo><mo>−</mo><mo stretchy="false">(</mo><mi>R</mi><mo>+</mo><msup><mi>B</mi><mi mathvariant="normal">⊤</mi></msup><mi>P</mi><mi>B</mi><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>B</mi><mi mathvariant="normal">⊤</mi></msup><mi>P</mi><mi>A</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">u^* = - (R + B^{\top} P B)^{-1} B^{\top} P A x</annotation></semantics></math></p>
 <p>This leads to the Algebraic Riccati Equation (ARE):</p>
-<p>$$
-P = Q + A^{\top} P A - A^{\top} P B (R + B^{\top} P B)^{-1} B^{\top} P A
-$$</p>
-<p>which can be used to solve for $P$.</p>
-<p>Note that this $u^*$ is the linear state feedback control law $Kx$, where</p>
-<p>$$
-K = -(R + B^{\top} P B)^{-1} B^{\top} P A
-$$</p></div>
-</article>
- 
-      
-
-      <footer class="book-footer">
-        
-  <div class="flex flex-wrap justify-between">
-
-
-  <div><a class="flex align-center" href="https://github.com/alex-shpak/hugo-book/commit/6987c8ed9b6c8d20b2162d8e55d6dc1ecc6d8f18" title='Last modified by Steve Shao | 2024-12-06' target="_blank" rel="noopener">
-      <img src="/svg/calendar.svg" class="book-icon" alt="" />
-      <span>2024-12-06</span>
-    </a>
-  </div>
-
-
-
-
-</div>
-
-
-
-  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
-
-
- 
-        
-      </footer>
-
-      
-  
- 
-
-      <label for="menu-control" class="hidden book-menu-overlay"></label>
-    </div>
-
-    
-    <aside class="book-toc">
-      <div class="book-toc-content">
-        
-  
-<nav id="TableOfContents">
-  <ul>
-    <li>
-      <ul>
-        <li><a href="#deterministic-system">Deterministic System:</a></li>
-      </ul>
-    </li>
-  </ul>
-</nav>
-
-
- 
-      </div>
-    </aside>
-    
-  </main>
-
-  
+<p><math display="block"><semantics><mrow><mi>P</mi><mo>=</mo><mi>Q</mi><mo>+</mo><msup><mi>A</mi><mi mathvariant="normal">⊤</mi></msup><mi>P</mi><mi>A</mi><mo>−</mo><msup><mi>A</mi><mi mathvariant="normal">⊤</mi></msup><mi>P</mi><mi>B</mi><mo stretchy="false">(</mo><mi>R</mi><mo>+</mo><msup><mi>B</mi><mi mathvariant="normal">⊤</mi></msup><mi>P</mi><mi>B</mi><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>B</mi><mi mathvariant="normal">⊤</mi></msup><mi>P</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">P = Q + A^{\top} P A - A^{\top} P B (R + B^{\top} P B)^{-1} B^{\top} P A</annotation></semantics></math></p>
+<p>which can be used to solve for <span><math><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math>.</span></p>
+<p>Note that this <math><semantics><mrow><msup><mi>u</mi><mo>∗</mo></msup></mrow><annotation encoding="application/x-tex">u^*</annotation></semantics></math> is the linear state feedback control law <span><math><semantics><mrow><mi>K</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">Kx</annotation></semantics></math>,</span> where</p>
+<p><math display="block"><semantics><mrow><mi>K</mi><mo>=</mo><mo>−</mo><mo stretchy="false">(</mo><mi>R</mi><mo>+</mo><msup><mi>B</mi><mi mathvariant="normal">⊤</mi></msup><mi>P</mi><mi>B</mi><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>B</mi><mi mathvariant="normal">⊤</mi></msup><mi>P</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">K = -(R + B^{\top} P B)^{-1} B^{\top} P A</annotation></semantics></math></p>
+</main>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-

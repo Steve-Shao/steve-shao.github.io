@@ -1,315 +1,41 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="This project is a simple, single-page web application that allows users to create custom wallpapers from text quotes. The application is built using HTML, CSS, and JavaScript.">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
-<meta name="color-scheme" content="light dark"><meta property="og:url" content="https://steveshao.com/posts/2023/wallpaper-from-quote/">
-  <meta property="og:site_name" content="Hongzhang Shao">
-  <meta property="og:title" content="Crafting Personalized Wallpapers with Your Favorite Quotes">
-  <meta property="og:description" content="This project is a simple, single-page web application that allows users to create custom wallpapers from text quotes. The application is built using HTML, CSS, and JavaScript.">
-  <meta property="og:locale" content="en">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2023-10-30T00:00:00+00:00">
-    <meta property="article:modified_time" content="2024-12-05T21:18:18-06:00">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Crafting Personalized Wallpapers with Your Favorite Quotes | Hongzhang Shao</title>
-<link rel="icon" href="/favicon.png" >
-<link rel="manifest" href="/manifest.json">
+<meta name="description" content="This project is a simple, single-page web application that allows users to create custom wallpapers from text quotes. The application is built using HTML, CSS, and JavaScript.">
+<link rel="icon" href="../../../favicon.png">
+<link rel="stylesheet" href="../../../house/house.css?v=d1600bf7">
+<script type="module" blocking="render" src="../../../house/first-light.js?v=d1600bf7"></script>
+<script type="module" src="../../../house/main.js?v=d1600bf7"></script>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/reading-regular.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/pixel-latin.woff2">
+<link rel="preload" as="style" href="../../../house/books.css?v=d1600bf7">
+<link rel="preload" as="style" href="../../../house/stops.css?v=d1600bf7">
 <link rel="canonical" href="https://steveshao.com/posts/2023/wallpaper-from-quote/">
-<link rel="stylesheet" href="/book.min.25da945b89df400cc5b93dc779decc241b104c950d0a442b08b14587a18fd67b.css" integrity="sha256-JdqUW4nfQAzFuT3Hed7MJBsQTJUNCkQrCLFFh6GP1ns=" crossorigin="anonymous">
-      <script async src="https://www.googletagmanager.com/gtag/js?id=G-YB0YXQWTP1"></script>
-      <script>
-        var doNotTrack = false;
-        if ( false ) {
-          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
-          var doNotTrack = (dnt == "1" || dnt == "yes");
-        }
-        if (!doNotTrack) {
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', 'G-YB0YXQWTP1');
-        }
-      </script><!--
-Made with Book Theme
-https://github.com/alex-shpak/hugo-book
--->
-  
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hongzhang Shao">
+<meta property="og:title" content="Crafting Personalized Wallpapers with Your Favorite Quotes | Hongzhang Shao">
+<meta property="og:description" content="This project is a simple, single-page web application that allows users to create custom wallpapers from text quotes. The application is built using HTML, CSS, and JavaScript.">
+<meta property="og:url" content="https://steveshao.com/posts/2023/wallpaper-from-quote/">
+<meta property="og:image" content="https://steveshao.com/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" href="https://steveshao.com/posts/index.xml">
 </head>
-<body dir="ltr">
-  <input type="checkbox" class="hidden toggle" id="menu-control" />
-  <input type="checkbox" class="hidden toggle" id="toc-control" />
-  <main class="container flex">
-    <aside class="book-menu">
-      <div class="book-menu-content">
-        
-  <nav>
-<h2 class="book-brand">
-  <a class="flex align-center" href="/"><span>Hongzhang Shao</span>
-  </a>
-</h2>
-
-
-
-
-  
-
-
-
-  
-    
-  
-
-
-
-<ul class="book-languages">
-  <li>
-    <input type="checkbox" id="languages" class="toggle" checked />
-    <label for="languages" class="flex justify-between">
-      <a role="button" class="flex align-center">
-        <img src="/svg/translate.svg" class="book-icon" alt="Languages" />
-        English
-      </a>
-    </label>
-
-    <ul>
-      
-      <li>
-        <a href="/zh/">
-          中文
-        </a>
-      </li>
-      
-    </ul>
-  </li>
-</ul>
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-  <ul>
-    
-      
-        <li>
-          
-  
-  
-
-  
-    <span>-----</span>
-  
-
-          
-  <ul>
-    
-  </ul>
-
-        </li>
-      
-    
-      
-        <li class="book-section-flat" >
-          
-  
-  
-
-  
-    <a href="/docs/projects/" class="">Projects</a>
-  
-
-          
-  <ul>
-    
-  </ul>
-
-        </li>
-      
-    
-      
-        <li class="book-section-flat" >
-          
-  
-  
-
-  
-    <a href="/docs/toolbox/" class="">Toolbox</a>
-  
-
-          
-  <ul>
-    
-  </ul>
-
-        </li>
-      
-    
-      
-        <li class="book-section-flat" >
-          
-  
-  
-
-  
-    <a href="/docs/research/" class="">Research</a>
-  
-
-          
-  <ul>
-    
-  </ul>
-
-        </li>
-      
-    
-  </ul>
-
-
-
-
-
-
-
-
-
-
-  
-<ul>
-  
-  <li>
-    <a href="https://github.com/Steve-Shao"  target="_blank" rel="noopener">
-        Github
-      </a>
-  </li>
-  
-  <li>
-    <a href="https://scholar.google.com/citations?user=WpM1SiwAAAAJ&amp;hl"  target="_blank" rel="noopener">
-        Scholar
-      </a>
-  </li>
-  
-  <li>
-    <a href="https://www.linkedin.com/in/hongzhangshao/"  target="_blank" rel="noopener">
-        LinkedIn
-      </a>
-  </li>
-  
-  <li>
-    <a href=""  target="_blank" rel="noopener">
-        ​
-      </a>
-  </li>
-  
-  <li>
-    <a href="/posts/"  >
-        All Blog Posts
-      </a>
-  </li>
-  
-</ul>
-
-
-
-
-
-
+<body>
+<nav>
+<a href="../../../">Hongzhang Shao</a>
+<a href="../../">Notes</a>
 </nav>
-
-
-
-
-  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
-
-
- 
-      </div>
-    </aside>
-
-    <div class="book-page">
-      <header class="book-header">
-        
-  <div class="flex align-center justify-between">
-  <label for="menu-control">
-    <img src="/svg/menu.svg" class="book-icon" alt="Menu" />
-  </label>
-
-  <h3>Crafting Personalized Wallpapers with Your Favorite Quotes</h3>
-
-  <label for="toc-control">
-    
-    <img src="/svg/toc.svg" class="book-icon" alt="Table of Contents" />
-    
-  </label>
-</div>
-
-
-  
-  <aside class="hidden clearfix">
-    
-  
-<nav id="TableOfContents">
-  <ul>
-    <li>
-      <ul>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#preview">Preview</a></li>
-        <li><a href="#be-creative">Be Creative!</a></li>
-        <li><a href="#license">License</a></li>
-      </ul>
-    </li>
-  </ul>
-</nav>
-
-
-
-  </aside>
-  
- 
-      </header>
-
-      
-      
-<article class="markdown book-post">
-  <h2>
-    Crafting Personalized Wallpapers with Your Favorite Quotes
-  </h2>
-  
-  <div class="flex align-center text-small book-post-date">
-    <img src="/svg/calendar.svg" class="book-icon " alt="" />
-    <span>2023-10-30</span>
-  </div>
-
-
-
-  
-  <div class="text-small">
-    
-      <a href="/categories/Projects/">Projects</a>
-  </div>
-  
-
-  
-
-
-  <div class="book-post-content"><p>This project is a simple, single-page web application that allows users to create custom wallpapers from text quotes. The application is built using HTML, CSS, and JavaScript.</p>
-<p>To utilize this application, please visit 
-  <a href="/projects/wallpaper-generator">this link</a>.</p>
-<h2 id="features">
-  Features
-  <a class="anchor" href="#features">#</a>
-</h2>
+<main>
+<h1>Crafting Personalized Wallpapers with Your Favorite Quotes</h1>
+<p><time>2023-10-30</time></p>
+<p>This project is a simple, single-page web application that allows users to create custom wallpapers from text quotes. The application is built using HTML, CSS, and JavaScript.</p>
+<p>To utilize this application, please visit <a href="../../../projects/wallpaper-generator/">this link</a>.</p>
+<h2 id="features">Features</h2>
 <ul>
 <li><strong>Color Selection</strong>: Users can select the background color and the color of the quote text.</li>
 <li><strong>Canvas Size</strong>: Users can specify the width and height of the wallpaper.</li>
@@ -320,104 +46,17 @@ https://github.com/alex-shpak/hugo-book
 <li><strong>Wallpaper Preview</strong>: The generated wallpaper is displayed on the page.</li>
 <li><strong>Wallpaper Download</strong>: Users can download the generated wallpaper as a PNG file.</li>
 </ul>
-<h2 id="preview">
-  Preview
-  <a class="anchor" href="#preview">#</a>
-</h2>
+<h2 id="preview">Preview</h2>
 <p>Here is a preview of the application:</p>
-<p>
-  <img src="/projects/wallpaper-generator/preview.png" alt="Application Preview" /></p>
-<h2 id="be-creative">
-  Be Creative!
-  <a class="anchor" href="#be-creative">#</a>
-</h2>
+<p><img src="../../../projects/wallpaper-generator/preview.png" width="2880" height="2407" alt="Application Preview"></p>
+<h2 id="be-creative">Be Creative!</h2>
 <p>See some cool ideas from my friend 包子:</p>
-<p>
-  <img src="/projects/wallpaper-generator/preview-1.png" alt="idea-1" /></p>
-<p>
-  <img src="/projects/wallpaper-generator/preview-2.png" alt="idea-2" /></p>
-<p>By the way, this project was inspired by 
-  <a href="https://www.logoly.pro/#/">logoly.pro</a>:</p>
-<p>
-  <img src="/projects/wallpaper-generator/no-problem.png" alt="no-problem" /></p>
-<h2 id="license">
-  License
-  <a class="anchor" href="#license">#</a>
-</h2>
-<p>This project is licensed under the MIT License.</p></div>
-</article>
- 
-      
-
-      <footer class="book-footer">
-        
-  <div class="flex flex-wrap justify-between">
-
-
-  <div><a class="flex align-center" href="https://github.com/alex-shpak/hugo-book/commit/6987c8ed9b6c8d20b2162d8e55d6dc1ecc6d8f18" title='Last modified by Steve Shao | 2024-12-06' target="_blank" rel="noopener">
-      <img src="/svg/calendar.svg" class="book-icon" alt="" />
-      <span>2024-12-06</span>
-    </a>
-  </div>
-
-
-
-
-</div>
-
-
-
-  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
-
-
- 
-        
-      </footer>
-
-      
-  
- 
-
-      <label for="menu-control" class="hidden book-menu-overlay"></label>
-    </div>
-
-    
-    <aside class="book-toc">
-      <div class="book-toc-content">
-        
-  
-<nav id="TableOfContents">
-  <ul>
-    <li>
-      <ul>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#preview">Preview</a></li>
-        <li><a href="#be-creative">Be Creative!</a></li>
-        <li><a href="#license">License</a></li>
-      </ul>
-    </li>
-  </ul>
-</nav>
-
-
- 
-      </div>
-    </aside>
-    
-  </main>
-
-  
+<p><img src="../../../projects/wallpaper-generator/preview-1.png" width="2880" height="3074" alt="idea-1"></p>
+<p><img src="../../../projects/wallpaper-generator/preview-2.png" width="2880" height="3074" alt="idea-2"></p>
+<p>By the way, this project was inspired by <a href="https://www.logoly.pro/#/">logoly.pro</a>:</p>
+<p><img src="../../../projects/wallpaper-generator/no-problem.png" width="327" height="124" alt="no-problem"></p>
+<h2 id="license">License</h2>
+<p>This project is licensed under the MIT License.</p>
+</main>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-

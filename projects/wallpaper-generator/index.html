@@ -1,173 +1,89 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-P128HE04M7"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-
-        gtag('config', 'G-P128HE04M7');
-    </script>
-    <title>Wallpaper From Quote</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=Slabo+27px&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=Palatino&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=Georgia&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=Times&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=Lato&display=swap');
-        body {
-            padding: 20px;
-            background-color: #F5F5F5;
-            font-family: 'Palatino', serif;
-        }
-        .form-group {
-            margin-bottom: 15px;
-        }
-        .form-control {
-            width: 100%;
-        }
-        #previewImage {
-            max-width: 100%;
-            height: auto;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallpaper From Quote</title>
+<style>@font-face{font-family:Oswald;src:url(fonts/oswald.woff2)}@font-face{font-family:Lato;src:url(fonts/lato.woff2)}@font-face{font-family:Slabo;src:url(fonts/slabo.woff2)}@font-face{font-family:Roboto;src:url(fonts/roboto.woff2)}@font-face{font-family:Open Sans;src:url(fonts/opensans.woff2)}@font-face{font-family:Montserrat;src:url(fonts/montserrat.woff2)}*{box-sizing:border-box}body{margin:0;padding:20px;background-color:#f5f5f5;color:#212529;font:16px/1.5 Palatino,serif}.container{max-width:1140px;margin:0 auto;padding:0 15px}h1{margin:0 0 8px;font-size:40px;font-weight:500;line-height:1.2;text-align:center}.form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 10px}.form-group{margin-bottom:15px}label{display:inline-block;margin-bottom:8px}.form-control{display:block;width:100%;height:38px;padding:6px 12px;border:1px solid #ced4da;border-radius:4px;background:#fff;color:#495057;font:inherit}textarea.form-control{height:auto}.btn{padding:6px 12px;border:1px solid #343a40;border-radius:4px;color:#fff;font:inherit;cursor:pointer}#previewImage{max-width:100%;height:auto}</style>
+<link rel="canonical" href="https://steveshao.com/projects/wallpaper-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hongzhang Shao">
+<meta property="og:title" content="Wallpaper From Quote">
+<meta property="og:url" content="https://steveshao.com/projects/wallpaper-generator/">
+<meta property="og:image" content="https://steveshao.com/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-    <div class="container">
-        <br><br>
-        <h1 class="text-center">Wallpaper From Quote</h1>
-        <br><br>
-        <div class="form-row">
-            <div class="form-group col-sm-3">
-                <label for="colorPicker">Background</label>
-                <input type="color" id="colorPicker" class="form-control" value="#471C77">
-            </div>
-            <div class="form-group col-sm-3">
-                <label for="quoteColor">Quote Color</label>
-                <input type="color" id="quoteColor" class="form-control" value="#9A83DB">
-            </div>
-            <div class="form-group col-sm-3">
-                <label for="canvasWidth">Canvas Width</label>
-                <input type="number" id="canvasWidth" class="form-control" value="2560">
-            </div>
-            <div class="form-group col-sm-3">
-                <label for="canvasHeight">Canvas Height</label>
-                <input type="number" id="canvasHeight" class="form-control" value="1600">
-            </div>
-        </div>
-        <div class="form-group">
-            <label for="quoteText">Quote Text (Note: Text does not wrap. Use line breaks manually.)</label>
-            <textarea id="quoteText" class="form-control" rows="4">Gentle Steady Effort</textarea>
-        </div>
-        <div class="form-row">
-            <div class="form-group col-sm-3">
-                <label for="fontChoice">Font Choice</label>
-                <select id="fontChoice" class="form-control">
-                    <option value="Palatino">Palatino</option>
-                    <option value="Georgia">Georgia</option>
-                    <option value="Oswald">Oswald</option>
-                    <option value="Times">Times</option>
-                    <option value="Lato">Lato</option>
-                    <option value="Slabo">Slabo</option>
-                    <option value="Roboto">Roboto</option>
-                    <option value="Open Sans">Open Sans</option>
-                    <option value="Montserrat">Montserrat</option>
-                </select>
-            </div>
-            <div class="form-group col-sm-3">
-                <label for="fontSize">Font Size</label>
-                <input type="number" id="fontSize" class="form-control" value="100">
-            </div>
-            <div class="form-group col-sm-3">
-                <label for="boldFont">Bold Font</label>
-                <input type="checkbox" id="boldFont" class="form-control" value="bold" checked>
-            </div>
-            <div class="form-group col-sm-3">
-                <label for="italicFont">Italic Font</label>
-                <input type="checkbox" id="italicFont" class="form-control" value="italic">
-            </div>
-        </div>
-        <br><br>
-        <div style="margin-top: 20px; margin-bottom: 20px;">
-            <div id="wallpaperPreview" style="width: 100%;">
-                <img style="width: 100%;" id="previewImage">
-            </div>
-        </div>
-        <br><br>
-        <div style="width: 100%; text-align: center;">
-            <button onclick="downloadWallpaper()" class="btn btn-primary" style="width: 100%; background-color: #343a40;">Download Wallpaper</button>
-        </div>
-        <br><br>
-    </div>
-    <script>
-        function generateWallpaper() {
-            var color = document.getElementById('colorPicker').value;
-            var quote = document.getElementById('quoteText').value.split('\n');
-            var quoteColor = document.getElementById('quoteColor').value;
-            var canvasWidth = document.getElementById('canvasWidth').value;
-            var canvasHeight = document.getElementById('canvasHeight').value;
-            var fontChoice = document.getElementById('fontChoice').value;
-            var boldFont = document.getElementById('boldFont').checked ? "bold " : "";
-            var italicFont = document.getElementById('italicFont').checked ? "italic " : "";
-            var fontSize = document.getElementById('fontSize').value;
-            var canvas = document.createElement('canvas');
-            canvas.width = canvasWidth;
-            canvas.height = canvasHeight;
-            var ctx = canvas.getContext('2d');
-            ctx.fillStyle = color;
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = quoteColor;
-            ctx.font = boldFont + italicFont + fontSize + "px " + fontChoice;
-            var lineHeight = fontSize * 1.2; // Assuming a line-height of 1.2
-            var initialHeight = (canvas.height - (lineHeight * (quote.length - 1))) / 2;
-            var textWidth;
-            for (var i = 0; i < quote.length; i++) {
-                textWidth = ctx.measureText(quote[i]).width;
-                ctx.fillText(quote[i], (canvas.width - textWidth) / 2, initialHeight + (i * lineHeight));
-            }
-
-            var img = document.createElement('img'); // Create new img element
-            img.src = canvas.toDataURL(); // Set its src to the canvas data URL
-            document.getElementById('previewImage').src = canvas.toDataURL();
-        }
-
-        window.onload = function() {
-            generateWallpaper();
-
-            // Get all input elements
-            var inputs = document.getElementsByTagName('input');
-            for (var i = 0; i < inputs.length; i++) {
-                inputs[i].addEventListener('input', generateWallpaper);
-            }
-
-            // Get all select elements
-            var selects = document.getElementsByTagName('select');
-            for (var i = 0; i < selects.length; i++) {
-                selects[i].addEventListener('change', generateWallpaper);
-            }
-
-            // Get all textarea elements
-            var textareas = document.getElementsByTagName('textarea');
-            for (var i = 0; i < textareas.length; i++) {
-                textareas[i].addEventListener('input', generateWallpaper);
-            }
-        }
-
-        function downloadWallpaper() {
-            generateWallpaper(); // Generate the wallpaper first
-
-            var link = document.createElement('a');
-            link.download = 'wallpaper.png';
-            link.href = document.getElementById('previewImage').src;
-            link.click();
-        }
-    </script>
+<div class="container">
+<br><br>
+<h1>Wallpaper From Quote</h1>
+<br><br>
+<div class="form-row">
+<div class="form-group">
+<label for="colorPicker">Background</label>
+<input type="color" id="colorPicker" class="form-control" value="#471C77">
+</div>
+<div class="form-group">
+<label for="quoteColor">Quote Color</label>
+<input type="color" id="quoteColor" class="form-control" value="#9A83DB">
+</div>
+<div class="form-group">
+<label for="canvasWidth">Canvas Width</label>
+<input type="number" id="canvasWidth" class="form-control" value="2560">
+</div>
+<div class="form-group">
+<label for="canvasHeight">Canvas Height</label>
+<input type="number" id="canvasHeight" class="form-control" value="1600">
+</div>
+</div>
+<div class="form-group">
+<label for="quoteText">Quote Text (Note: Text does not wrap. Use line breaks manually.)</label>
+<textarea id="quoteText" class="form-control" rows="4">Gentle Steady Effort</textarea>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label for="fontChoice">Font Choice</label>
+<select id="fontChoice" class="form-control">
+<option value="Palatino">Palatino</option>
+<option value="Georgia">Georgia</option>
+<option value="Oswald">Oswald</option>
+<option value="Times">Times</option>
+<option value="Lato">Lato</option>
+<option value="Slabo">Slabo</option>
+<option value="Roboto">Roboto</option>
+<option value="Open Sans">Open Sans</option>
+<option value="Montserrat">Montserrat</option>
+</select>
+</div>
+<div class="form-group">
+<label for="fontSize">Font Size</label>
+<input type="number" id="fontSize" class="form-control" value="100">
+</div>
+<div class="form-group">
+<label for="boldFont">Bold Font</label>
+<input type="checkbox" id="boldFont" class="form-control" value="bold" checked>
+</div>
+<div class="form-group">
+<label for="italicFont">Italic Font</label>
+<input type="checkbox" id="italicFont" class="form-control" value="italic">
+</div>
+</div>
+<br><br>
+<div style="margin-top: 20px; margin-bottom: 20px;">
+<div id="wallpaperPreview" style="width: 100%;">
+<img style="width: 100%;" id="previewImage">
+</div>
+</div>
+<br><br>
+<div style="width: 100%; text-align: center;">
+<button onclick="downloadWallpaper()" class="btn" style="width: 100%; background-color: #343a40;">Download Wallpaper</button>
+</div>
+<br><br>
+</div>
+<script type="module">import{countVisit as t}from"../../shared/visits.js?v=d1600bf7";t(location.href,document.title);</script>
+<script>function generateWallpaper(){var n=document.getElementById("colorPicker").value,e=document.getElementById("quoteText").value.split(`
+`),o=document.getElementById("quoteColor").value,d=document.getElementById("canvasWidth").value,m=document.getElementById("canvasHeight").value,v=document.getElementById("fontChoice").value,g=document.getElementById("boldFont").checked?"bold ":"",u=document.getElementById("italicFont").checked?"italic ":"",c=document.getElementById("fontSize").value,t=document.createElement("canvas");t.width=d,t.height=m;var a=t.getContext("2d");a.fillStyle=n,a.fillRect(0,0,t.width,t.height),a.fillStyle=o,a.font=g+u+c+'px "'+v+'"';for(var r=c*1.2,h=(t.height-r*(e.length-1))/2,i,l=0;l<e.length;l++)i=a.measureText(e[l]).width,a.fillText(e[l],(t.width-i)/2,h+l*r);var s=document.createElement("img");s.src=t.toDataURL(),document.getElementById("previewImage").src=t.toDataURL()}window.onload=function(){generateWallpaper(),document.fonts.addEventListener("loadingdone",generateWallpaper);for(var n=document.getElementsByTagName("input"),e=0;e<n.length;e++)n[e].addEventListener("input",generateWallpaper);for(var o=document.getElementsByTagName("select"),e=0;e<o.length;e++)o[e].addEventListener("change",generateWallpaper);for(var d=document.getElementsByTagName("textarea"),e=0;e<d.length;e++)d[e].addEventListener("input",generateWallpaper)};function downloadWallpaper(){generateWallpaper();var n=document.createElement("a");n.download="wallpaper.png",n.href=document.getElementById("previewImage").src,n.click()}</script>
 </body>
 </html>

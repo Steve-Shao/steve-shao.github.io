@@ -1,662 +1,82 @@
-<!DOCTYPE html>
-<html lang="zh" dir="ltr">
+<!doctype html>
+<html lang="zh">
 <head>
-  <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
-<meta name="color-scheme" content="light dark"><meta property="og:url" content="https://steveshao.com/zh/posts/">
-  <meta property="og:site_name" content="Hongzhang Shao">
-  <meta property="og:title" content="博客文章">
-  <meta property="og:locale" content="zh">
-  <meta property="og:type" content="website">
-<title>博客文章 | Hongzhang Shao</title>
-<link rel="icon" href="/favicon.png" >
-<link rel="manifest" href="/manifest.json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>碎碎念 | Hongzhang Shao</title>
+<meta name="description" content="2020 年以后写的文章。">
+<link rel="icon" href="../../favicon.png">
+<link rel="stylesheet" href="../../house/house.css?v=d1600bf7">
+<script type="module" blocking="render" src="../../house/first-light.js?v=d1600bf7"></script>
+<script type="module" src="../../house/main.js?v=d1600bf7"></script>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/reading-regular.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/pixel-latin.woff2">
+<link rel="preload" as="style" href="../../house/books.css?v=d1600bf7">
+<link rel="preload" as="style" href="../../house/stops.css?v=d1600bf7">
 <link rel="canonical" href="https://steveshao.com/zh/posts/">
-  <link rel="alternate" hreflang="en" href="https://steveshao.com/posts/" title="All Blog Posts">
-<link rel="stylesheet" href="/book.min.25da945b89df400cc5b93dc779decc241b104c950d0a442b08b14587a18fd67b.css" integrity="sha256-JdqUW4nfQAzFuT3Hed7MJBsQTJUNCkQrCLFFh6GP1ns=" crossorigin="anonymous">
-      <script async src="https://www.googletagmanager.com/gtag/js?id=G-YB0YXQWTP1"></script>
-      <script>
-        var doNotTrack = false;
-        if ( false ) {
-          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
-          var doNotTrack = (dnt == "1" || dnt == "yes");
-        }
-        if (!doNotTrack) {
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', 'G-YB0YXQWTP1');
-        }
-      </script><link rel="alternate" type="application/rss+xml" href="https://steveshao.com/zh/posts/index.xml" title="Hongzhang Shao" />
-<!--
-Made with Book Theme
-https://github.com/alex-shpak/hugo-book
--->
-  
+<link rel="alternate" hreflang="zh" href="https://steveshao.com/zh/posts/">
+<link rel="alternate" hreflang="en" href="https://steveshao.com/posts/">
+<link rel="alternate" hreflang="x-default" href="https://steveshao.com/posts/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hongzhang Shao">
+<meta property="og:title" content="碎碎念 | Hongzhang Shao">
+<meta property="og:description" content="2020 年以后写的文章。">
+<meta property="og:url" content="https://steveshao.com/zh/posts/">
+<meta property="og:image" content="https://steveshao.com/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" href="https://steveshao.com/zh/posts/index.xml">
 </head>
-<body dir="ltr">
-  <input type="checkbox" class="hidden toggle" id="menu-control" />
-  <input type="checkbox" class="hidden toggle" id="toc-control" />
-  <main class="container flex">
-    <aside class="book-menu">
-      <div class="book-menu-content">
-        
-  <nav>
-<h2 class="book-brand">
-  <a class="flex align-center" href="/zh/"><span>Hongzhang Shao</span>
-  </a>
-</h2>
-
-
-
-
-  
-
-
-
-  
-    
-  
-
-
-  
-
-
-<ul class="book-languages">
-  <li>
-    <input type="checkbox" id="languages" class="toggle" checked />
-    <label for="languages" class="flex justify-between">
-      <a role="button" class="flex align-center">
-        <img src="/svg/translate.svg" class="book-icon" alt="Languages" />
-        中文
-      </a>
-    </label>
-
-    <ul>
-      
-      <li>
-        <a href="/posts/">
-          English
-        </a>
-      </li>
-      
-    </ul>
-  </li>
-</ul>
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-  <ul>
-    
-      
-        <li>
-          
-  
-  
-
-  
-    <span>-----</span>
-  
-
-          
-  <ul>
-    
-  </ul>
-
-        </li>
-      
-    
-      
-        <li class="book-section-flat" >
-          
-  
-  
-
-  
-    <a href="/zh/docs/projects/" class="">独立开发</a>
-  
-
-          
-  <ul>
-    
-  </ul>
-
-        </li>
-      
-    
-      
-        <li class="book-section-flat" >
-          
-  
-  
-
-  
-    <a href="/zh/docs/toolbox/" class="">工具箱</a>
-  
-
-          
-  <ul>
-    
-  </ul>
-
-        </li>
-      
-    
-      
-        <li class="book-section-flat" >
-          
-  
-  
-
-  
-    <a href="/zh/docs/research/" class="">研究及论文</a>
-  
-
-          
-  <ul>
-    
-  </ul>
-
-        </li>
-      
-    
-  </ul>
-
-
-
-
-
-
-
-
-
-
-  
+<body>
+<nav>
+<a href="../">Hongzhang Shao</a>
+<a href="./" aria-current="page">碎碎念</a>
+<a href="../../posts/" hreflang="en" lang="en">English</a>
+</nav>
+<main>
+<h1>碎碎念</h1>
+<h2 id="2025">2025</h2>
 <ul>
-  
-  <li>
-    <a href="https://github.com/Steve-Shao"  target="_blank" rel="noopener">
-        Github
-      </a>
-  </li>
-  
-  <li>
-    <a href="https://scholar.google.com/citations?user=WpM1SiwAAAAJ&amp;hl"  target="_blank" rel="noopener">
-        Scholar
-      </a>
-  </li>
-  
-  <li>
-    <a href="https://www.linkedin.com/in/hongzhangshao/"  target="_blank" rel="noopener">
-        LinkedIn
-      </a>
-  </li>
-  
-  <li>
-    <a href=""  target="_blank" rel="noopener">
-        ​
-      </a>
-  </li>
-  
-  <li>
-    <a href="/zh/posts/"  >
-        博客文章
-      </a>
-  </li>
-  
+<li><time>2025-04-30</time> <a href="2025/j1-income-tax-resident-alien/">中国J-1访问学者作为税务居民 (Resident Alien, RA) 需要缴纳美国所得税吗？</a></li>
+<li><time>2025-02-26</time> <a href="2025/note-use-mcp-for-cursor/">在Cursor IDE中使用MCP协议 - 零基础玩转AI工具无缝对接</a></li>
 </ul>
-
-
-
-
-
-
-</nav>
-
-
-
-
-  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
-
-
- 
-      </div>
-    </aside>
-
-    <div class="book-page">
-      <header class="book-header">
-        
-  <div class="flex align-center justify-between">
-  <label for="menu-control">
-    <img src="/svg/menu.svg" class="book-icon" alt="Menu" />
-  </label>
-
-  <h3>博客文章</h3>
-
-  <label for="toc-control">
-    
-    <img src="/svg/toc.svg" class="book-icon" alt="Table of Contents" />
-    
-  </label>
-</div>
-
-
-  
-  <aside class="hidden clearfix">
-    
-  <nav>
-  <ul>
-  
-    
-    <li class="book-section-flat">
-      <strong>Categories</strong>
-      <ul>
-      
-        <li class="flex justify-between">
-          <a href="/zh/categories/AI/">AI</a>
-          <span>1</span>
-        </li>
-      
-      </ul>
-    </li>
-    
-  
-    
-    <li class="book-section-flat">
-      <strong>Tags</strong>
-      <ul>
-      
-        <li class="flex justify-between">
-          <a href="/zh/tags/%E6%B8%A9%E9%93%81%E5%86%9B/">温铁军</a>
-          <span>2</span>
-        </li>
-      
-      </ul>
-    </li>
-    
-  
-  </ul>
-</nav>
-
-
-  </aside>
-  
- 
-      </header>
-
-      
-      
-  
-  <article class="markdown book-post">
-    <h2>
-      <a href="/zh/posts/2025/j1-income-tax-resident-alien/">中国J-1访问学者作为税务居民 (Resident Alien, RA) 需要缴纳美国所得税吗？</a>
-    </h2>
-    
-  <div class="flex align-center text-small book-post-date">
-    <img src="/svg/calendar.svg" class="book-icon " alt="" />
-    <span>2025-04-30</span>
-  </div>
-
-
-
-  
-
-  
-
-
-    <div class="book-post-content"><p><strong>简要结论</strong>：</p>
+<h2 id="2024">2024</h2>
 <ul>
-<li>即使被认定为税务居民 (Resident Alien, RA) ，符合中美税收协定第19条的中国J-1学者，其教学研究收入依然可享受最长三年的免税待遇</li>
-<li>该免税政策适用于从F-1转J-1签证的情况</li>
+<li><time>2024-02-10</time> <a href="2024/2024-02-10-做个好人/">做个好人</a></li>
 </ul>
-        <a href="/zh/posts/2025/j1-income-tax-resident-alien/">...</a>
-      
-    </div>
-  </article>
-  
-  <article class="markdown book-post">
-    <h2>
-      <a href="/zh/posts/2025/note-use-mcp-for-cursor/">在Cursor IDE中使用MCP协议 - 零基础玩转AI工具无缝对接</a>
-    </h2>
-    
-  <div class="flex align-center text-small book-post-date">
-    <img src="/svg/calendar.svg" class="book-icon " alt="" />
-    <span>2025-02-26</span>
-  </div>
-
-
-
-  
-  <div class="text-small">
-    
-      <a href="/zh/categories/AI/">AI</a>
-  </div>
-  
-
-  
-
-
-    <div class="book-post-content"><p>今天我们来聊聊MCP（Model Context Protocol，模型上下文协议）到底是什么，如何在Cursor里面使用MCP，如何利用现成资源，以及如何自己搭建MCP服务器。</p>
-<p>（这篇文章是我先用英文写好，然后图省事请DeepSeek翻译的。感觉他语气有点皮，大家不要介意 &hellip;）</p>
-        <a href="/zh/posts/2025/note-use-mcp-for-cursor/">...</a>
-      
-    </div>
-  </article>
-  
-  <article class="markdown book-post">
-    <h2>
-      <a href="/zh/posts/2024/2024-02-10-%E5%81%9A%E4%B8%AA%E5%A5%BD%E4%BA%BA/">做个好人</a>
-    </h2>
-    
-  <div class="flex align-center text-small book-post-date">
-    <img src="/svg/calendar.svg" class="book-icon " alt="" />
-    <span>2024-02-10</span>
-  </div>
-
-
-
-  
-
-  
-
-
-    <div class="book-post-content">
-    </div>
-  </article>
-  
-  <article class="markdown book-post">
-    <h2>
-      <a href="/zh/posts/2023/2023-07-30-%E8%AF%B4%E7%A0%B4%E6%BA%90%E6%B5%81%E4%B8%87%E6%B3%95%E9%80%9A/">说破源流万法通</a>
-    </h2>
-    
-  <div class="flex align-center text-small book-post-date">
-    <img src="/svg/calendar.svg" class="book-icon " alt="" />
-    <span>2023-07-30</span>
-  </div>
-
-
-
-  
-
-  
-
-
-    <div class="book-post-content"><p>《西游记》第二回，菩提祖师问悟空想学什么。祖师说了请仙问卜、儒墨道法、参禅打坐等等，悟空都不想学。悟空要学“长生不老”。</p>
-        <a href="/zh/posts/2023/2023-07-30-%E8%AF%B4%E7%A0%B4%E6%BA%90%E6%B5%81%E4%B8%87%E6%B3%95%E9%80%9A/">...</a>
-      
-    </div>
-  </article>
-  
-  <article class="markdown book-post">
-    <h2>
-      <a href="/zh/posts/2023/2023-07-06-%E7%94%9F%E6%B4%BB%E5%A6%82%E6%AD%A4%E7%BE%8E%E5%A5%BD/">生活如此美好</a>
-    </h2>
-    
-  <div class="flex align-center text-small book-post-date">
-    <img src="/svg/calendar.svg" class="book-icon " alt="" />
-    <span>2023-07-06</span>
-  </div>
-
-
-
-  
-
-  
-
-
-    <div class="book-post-content"><p>不知是不是上了年纪的缘故，虽然还是经常看书、看电影，但新的东西看得越来越少，倒喜欢把看过的东西翻来覆去再看。</p>
-        <a href="/zh/posts/2023/2023-07-06-%E7%94%9F%E6%B4%BB%E5%A6%82%E6%AD%A4%E7%BE%8E%E5%A5%BD/">...</a>
-      
-    </div>
-  </article>
-  
-  <article class="markdown book-post">
-    <h2>
-      <a href="/zh/posts/2023/2023-05-09-%E9%95%BF%E5%AF%BF%E4%B8%8D%E9%80%82%E6%84%9F%E4%BB%A5%E5%8F%8A%E4%BA%BA%E7%94%9F%E6%84%8F%E4%B9%89/">长寿、不适感，以及人生意义</a>
-    </h2>
-    
-  <div class="flex align-center text-small book-post-date">
-    <img src="/svg/calendar.svg" class="book-icon " alt="" />
-    <span>2023-05-09</span>
-  </div>
-
-
-
-  
-
-  
-
-
-    <div class="book-post-content"><p>越来越觉得，调整生活习惯是个特别有意思的事。</p>
-        <a href="/zh/posts/2023/2023-05-09-%E9%95%BF%E5%AF%BF%E4%B8%8D%E9%80%82%E6%84%9F%E4%BB%A5%E5%8F%8A%E4%BA%BA%E7%94%9F%E6%84%8F%E4%B9%89/">...</a>
-      
-    </div>
-  </article>
-  
-  <article class="markdown book-post">
-    <h2>
-      <a href="/zh/posts/2023/2023-04-03-%E7%BB%99AI%E5%AE%8C%E6%95%B4%E7%9A%84%E4%B8%80%E7%94%9F%E8%BF%98%E6%9C%89%E5%A4%9A%E9%9A%BE/">给AI完整的一生，还有多难？ —— 与GPT-4的对话片段</a>
-    </h2>
-    
-  <div class="flex align-center text-small book-post-date">
-    <img src="/svg/calendar.svg" class="book-icon " alt="" />
-    <span>2023-04-03</span>
-  </div>
-
-
-
-  
-
-  
-
-
-    <div class="book-post-content"><p>周末读到Stephen Wolfram关于AI的新文章，于是跑去和GPT-4天南海北地聊了蛮久。其中有一段，我觉得各位有趣；于是翻译过来，跟大家分享：</p>
-        <a href="/zh/posts/2023/2023-04-03-%E7%BB%99AI%E5%AE%8C%E6%95%B4%E7%9A%84%E4%B8%80%E7%94%9F%E8%BF%98%E6%9C%89%E5%A4%9A%E9%9A%BE/">...</a>
-      
-    </div>
-  </article>
-  
-  <article class="markdown book-post">
-    <h2>
-      <a href="/zh/posts/2023/2023-03-01-%E5%8D%81%E5%B9%B4%E6%9D%A5%E7%9A%84%E4%B8%80%E4%BA%9B%E5%93%BD%E5%92%BD%E7%9E%AC%E9%97%B4/">十年来的一些哽咽瞬间</a>
-    </h2>
-    
-  <div class="flex align-center text-small book-post-date">
-    <img src="/svg/calendar.svg" class="book-icon " alt="" />
-    <span>2023-03-01</span>
-  </div>
-
-
-
-  
-
-  
-
-
-    <div class="book-post-content">
-    </div>
-  </article>
-  
-  <article class="markdown book-post">
-    <h2>
-      <a href="/zh/posts/2022/2022-11-12-%E9%A1%B6%E7%BA%A7%E5%A4%A9%E6%89%8D%E4%B9%8B%E9%97%B4%E7%9A%84%E5%B7%AE%E8%B7%9D%E5%8F%AF%E4%BB%A5%E6%9C%89%E5%A4%9A%E5%A4%A7/">Dantzig与冯诺依曼：顶级天才之间的差距可以有多大？</a>
-    </h2>
-    
-  <div class="flex align-center text-small book-post-date">
-    <img src="/svg/calendar.svg" class="book-icon " alt="" />
-    <span>2022-11-12</span>
-  </div>
-
-
-
-  
-
-  
-
-
-    <div class="book-post-content"><p>一个顶级天才，和另一个顶级天才之间，可以有多大差距？</p>
-<p>我来讲一个故事。</p>
-        <a href="/zh/posts/2022/2022-11-12-%E9%A1%B6%E7%BA%A7%E5%A4%A9%E6%89%8D%E4%B9%8B%E9%97%B4%E7%9A%84%E5%B7%AE%E8%B7%9D%E5%8F%AF%E4%BB%A5%E6%9C%89%E5%A4%9A%E5%A4%A7/">...</a>
-      
-    </div>
-  </article>
-  
-  <article class="markdown book-post">
-    <h2>
-      <a href="/zh/posts/2022/2022-09-23-%E5%90%9B%E5%AD%90%E6%9C%89%E7%BB%88/">君子有终</a>
-    </h2>
-    
-  <div class="flex align-center text-small book-post-date">
-    <img src="/svg/calendar.svg" class="book-icon " alt="" />
-    <span>2022-09-23</span>
-  </div>
-
-
-
-  
-
-  
-
-
-    <div class="book-post-content"><p>不久前参加一位恩师的追思会，听得恩师生平小事一则。品味许久，感慨良多。现在记录于此，和读者分享。</p>
-        <a href="/zh/posts/2022/2022-09-23-%E5%90%9B%E5%AD%90%E6%9C%89%E7%BB%88/">...</a>
-      
-    </div>
-  </article>
-  
-
-  
-    <ul class="pagination pagination-default">
-      <li class="page-item disabled">
-        <a aria-disabled="true" aria-label="First" class="page-link" role="button" tabindex="-1"><span aria-hidden="true">&laquo;&laquo;</span></a>
-      </li>
-      <li class="page-item disabled">
-        <a aria-disabled="true" aria-label="Previous" class="page-link" role="button" tabindex="-1"><span aria-hidden="true">&laquo;</span></a>
-      </li>
-      <li class="page-item active">
-        <a aria-current="page" aria-label="Page 1" class="page-link" role="button">1</a>
-      </li>
-      <li class="page-item">
-        <a href="/zh/posts/page/2/" aria-label="Page 2" class="page-link" role="button">2</a>
-      </li>
-      <li class="page-item">
-        <a href="/zh/posts/page/3/" aria-label="Page 3" class="page-link" role="button">3</a>
-      </li>
-      <li class="page-item">
-        <a href="/zh/posts/page/4/" aria-label="Page 4" class="page-link" role="button">4</a>
-      </li>
-      <li class="page-item">
-        <a href="/zh/posts/page/2/" aria-label="Next" class="page-link" role="button"><span aria-hidden="true">&raquo;</span></a>
-      </li>
-      <li class="page-item">
-        <a href="/zh/posts/page/4/" aria-label="Last" class="page-link" role="button"><span aria-hidden="true">&raquo;&raquo;</span></a>
-      </li>
-    </ul>
- 
-      
-
-      <footer class="book-footer">
-        
-  <div class="flex flex-wrap justify-between">
-
-
-  <div><a class="flex align-center" href="https://github.com/alex-shpak/hugo-book/commit/6987c8ed9b6c8d20b2162d8e55d6dc1ecc6d8f18" title='最后修改者 Steve Shao | 2024-12-06' target="_blank" rel="noopener">
-      <img src="/svg/calendar.svg" class="book-icon" alt="" />
-      <span>2024-12-06</span>
-    </a>
-  </div>
-
-
-
-
-</div>
-
-
-
-  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
-
-
- 
-        
-      </footer>
-
-      
-  
- 
-
-      <label for="menu-control" class="hidden book-menu-overlay"></label>
-    </div>
-
-    
-    <aside class="book-toc">
-      <div class="book-toc-content">
-        
-  <nav>
-  <ul>
-  
-    
-    <li class="book-section-flat">
-      <strong>Categories</strong>
-      <ul>
-      
-        <li class="flex justify-between">
-          <a href="/zh/categories/AI/">AI</a>
-          <span>1</span>
-        </li>
-      
-      </ul>
-    </li>
-    
-  
-    
-    <li class="book-section-flat">
-      <strong>Tags</strong>
-      <ul>
-      
-        <li class="flex justify-between">
-          <a href="/zh/tags/%E6%B8%A9%E9%93%81%E5%86%9B/">温铁军</a>
-          <span>2</span>
-        </li>
-      
-      </ul>
-    </li>
-    
-  
-  </ul>
-</nav>
-
- 
-      </div>
-    </aside>
-    
-  </main>
-
-  
+<h2 id="2023">2023</h2>
+<ul>
+<li><time>2023-07-30</time> <a href="2023/2023-07-30-说破源流万法通/">说破源流万法通</a></li>
+<li><time>2023-07-06</time> <a href="2023/2023-07-06-生活如此美好/">生活如此美好</a></li>
+<li><time>2023-05-09</time> <a href="2023/2023-05-09-长寿不适感以及人生意义/">长寿、不适感，以及人生意义</a></li>
+<li><time>2023-04-03</time> <a href="2023/2023-04-03-给AI完整的一生还有多难/">给AI完整的一生，还有多难？ —— 与GPT-4的对话片段</a></li>
+<li><time>2023-03-01</time> <a href="2023/2023-03-01-十年来的一些哽咽瞬间/">十年来的一些哽咽瞬间</a></li>
+</ul>
+<h2 id="2022">2022</h2>
+<ul>
+<li><time>2022-11-12</time> <a href="2022/2022-11-12-顶级天才之间的差距可以有多大/">Dantzig与冯诺依曼：顶级天才之间的差距可以有多大？</a></li>
+<li><time>2022-09-23</time> <a href="2022/2022-09-23-君子有终/">君子有终</a></li>
+<li><time>2022-09-15</time> <a href="2022/2022-09-15-取经的立项和预算/">揣测西游：取经的“立项”和“预算”</a></li>
+<li><time>2022-07-20</time> <a href="2022/2022-07-20-老周到底想教会我什么/">老周，到底想教会我什么？</a></li>
+<li><time>2022-04-01</time> <a href="2022/2022-04-01-训狗大师与帝王心术/">训狗大师与帝王心术</a></li>
+<li><time>2022-03-21</time> <a href="2022/2022-03-21-徒手攀岩-改变的自由/">徒手攀岩：改变的自由</a></li>
+</ul>
+<h2 id="2021">2021</h2>
+<ul>
+<li><time>2021-04-02</time> <a href="2021/2021-04-02-一个人要像一个国家/">一个人要像一个国家</a></li>
+<li><time>2021-03-03</time> <a href="2021/2021-03-10-随笔-吹笛到天明/">随笔：吹笛到天明</a></li>
+<li><time>2021-02-24</time> <a href="2021/2021-02-24-自卑与超越-不动点/">自卑与超越：父母，子女，不动点</a></li>
+</ul>
+<h2 id="2020">2020</h2>
+<ul>
+<li><time>2020-09-16</time> <a href="2020/2020-09-16-试答李约瑟之问/">试答李约瑟之问</a></li>
+<li><time>2020-09-08</time> <a href="2020/2020-09-08-解构现代化-太极功夫/">解构现代化：太极功夫</a></li>
+<li><time>2020-07-31</time> <a href="2020/2020-07-31-红楼碎碎念-好事来之不易/">红楼碎碎念：好事来之不易</a></li>
+<li><time>2020-07-30</time> <a href="2020/2020-07-30-高铁规划-天降掌法/">高铁规划：天降掌法</a></li>
+<li><time>2020-04-13</time> <a href="2020/2020-04-13-随笔-孤独的改革家/">随笔：孤独的改革家</a></li>
+</ul>
+<p>2014 到 2016 年写的，在<a href="old/">旧文</a>里。</p>
+</main>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-

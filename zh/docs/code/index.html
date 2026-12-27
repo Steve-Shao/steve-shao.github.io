@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>代码 | Hongzhang Shao</title>
+<meta name="description" content="代码：用 GPU 做仿真，用深度学习求解高维偏微分方程和控制问题。">
+<link rel="icon" href="../../../favicon.png">
+<link rel="stylesheet" href="../../../house/house.css?v=d1600bf7">
+<script type="module" blocking="render" src="../../../house/first-light.js?v=d1600bf7"></script>
+<script type="module" src="../../../house/main.js?v=d1600bf7"></script>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/reading-regular.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../fonts/pixel-latin.woff2">
+<link rel="preload" as="style" href="../../../house/books.css?v=d1600bf7">
+<link rel="preload" as="style" href="../../../house/stops.css?v=d1600bf7">
+<link rel="canonical" href="https://steveshao.com/zh/docs/code/">
+<link rel="alternate" hreflang="zh" href="https://steveshao.com/zh/docs/code/">
+<link rel="alternate" hreflang="en" href="https://steveshao.com/docs/code/">
+<link rel="alternate" hreflang="x-default" href="https://steveshao.com/docs/code/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hongzhang Shao">
+<meta property="og:title" content="代码 | Hongzhang Shao">
+<meta property="og:description" content="代码：用 GPU 做仿真，用深度学习求解高维偏微分方程和控制问题。">
+<meta property="og:url" content="https://steveshao.com/zh/docs/code/">
+<meta property="og:image" content="https://steveshao.com/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" href="https://steveshao.com/zh/posts/index.xml">
+</head>
+<body>
+<nav>
+<a href="../../">Hongzhang Shao</a>
+<a href="../../../docs/code/" hreflang="en" lang="en">English</a>
+</nav>
+<main>
+<h1>代码</h1>
+<h2 id="deepcallcenter"><a href="https://github.com/steve-shao/DeepCallCenter">DeepCallCenter</a></h2>
+<p>本项目是对以下论文的实现：</p>
+<ul>
+<li><a href="https://arxiv.org/abs/2311.18128">Dynamic Scheduling of a Multiclass Queue in the Halfin-Whitt Regime: A Computational Approach for High-Dimensional Problems</a>,</li>
+</ul>
+<p>论文作者为 <a href="https://www.chicagobooth.edu/faculty/directory/a/baris-ata">Baris Ata</a> 和 <a href="https://ekasikaralar.github.io/Ebru-Kasikaralar/">Ebru Kasikaralar</a>。该论文探讨了客服 (Call Center) 系统的动态调度问题。</p>
+<p>论文首先建立了“连续时间马尔可夫决策过程” (CTMDP) 模型，然后在“重载极限” (heavy traffic limit) 下将其转化为布朗控制 (Brownian control) 问题。实验证明，我们可以使用深度学习方法求解该布朗控制问题，并由此获得对CTMDP系统的有效控制策略。</p>
+<p><strong>注</strong>：本项目依赖以下两个前期项目：</p>
+<ul>
+<li><a href="https://github.com/steve-shao/TorchBSDE-Package">TorchBSDE Solver Package</a></li>
+<li><a href="https://github.com/steve-shao/TorchSimulator">TorchSimulator</a></li>
+</ul>
+<h2 id="torchsimulator"><a href="https://github.com/steve-shao/TorchSimulator">TorchSimulator</a></h2>
+<p>TorchSimulator 是一个演示框架，旨在展示基于GPU的<strong>并行张量化运算</strong>如何提升<strong>仿真计算</strong>性能。该框架通过提供可继承的<code>CTMCSimulator</code>和<code>CTMDPSimulator</code>类，为构建定制化类提供了基础。</p>
+<p>在提供的<code>tutorial.ipynb</code>教程中，我们演示了一个队列系统的动态调度的仿真问题。每个仿真样本路径模拟时长为17天（约2万次事件）。</p>
+<p>使用CPU（C++）模拟仿真10,000条样本路径需约10分钟，而GPU加速后可在15分钟内完成1,000,000条路径的模拟仿真，速度提升达<strong>60倍</strong>。</p>
+<h2 id="torchbsde-solver-package"><a href="https://github.com/steve-shao/TorchBSDE-Package">TorchBSDE Solver Package</a></h2>
+<p>该代码库是韩劼群 (<a href="https://users.flatironinstitute.org/~jhan/">Jiequn Han</a>) 的 <a href="https://github.com/frankhan91/DeepBSDE">DeepBSDE solver</a> 的<code>PyTorch</code>实现，该项目可<a href="https://doi.org/10.1073/pnas.1718942115">通过深度学习技术求解高维偏微分方程 (PDE)</a>。代码库既可作为Python包安装使用，也可作为git子模块嵌入其他项目。</p>
+<p>此外，我对 <a href="https://github.com/frankhan91/DeepBSDE">DeepBSDE solver</a> 的原始代码做了以下改进：</p>
+<ul>
+<li>支持GPU加速训练（通过向量化张量运算显著提升大规模问题求解速度）；</li>
+<li>支持随机初始状态（用神经网络替代标量参数描述初始值函数）；</li>
+<li>支持训练中断续训（通过更新config中的num_iterations参数）；</li>
+<li>优化梯度表示方式（z网络直接输出梯度值而非与扩散系数σ的乘积，简化复杂σ方程的处理）；</li>
+<li>移除了原实现中的纯工程技巧（如梯度输入缩放）；</li>
+<li>新增了对 reference policy 的支持（便于求解控制问题的HJB方程）；</li>
+<li>增加了扩展配置选项（新增equation_config定义方程基础属性、network_config控制神经网络结构、solver_config调节训练参数等核心配置模块）。</li>
+</ul>
+<h2 id="tensorflow-20-实现的-deepbsde-求解器包"><a href="https://github.com/steve-shao/DeepBSDE-Package">TensorFlow (2.0) 实现的 DeepBSDE 求解器包</a></h2>
+<p>该代码库是韩劼群 (<a href="https://users.flatironinstitute.org/~jhan/">Jiequn Han</a>) 的 <a href="https://github.com/frankhan91/DeepBSDE">DeepBSDE solver</a> 的一个克隆项目，该项目可<a href="https://doi.org/10.1073/pnas.1718942115">通过深度学习技术求解高维偏微分方程 (PDE)</a>。</p>
+<p>我重构了代码结构，使其既可作为Python包安装使用，也可作为git子模块嵌入其他项目。我未对原始代码进行大幅改动，但添加了大量注释和docstring，以提升代码的可读性。</p>
+</main>
+</body>
+</html>

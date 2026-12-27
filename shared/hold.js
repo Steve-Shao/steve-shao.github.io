@@ -1,0 +1,1 @@
+(()=>{if(!window.frameElement)return;document.documentElement.classList.add("in-house");const i=window.requestAnimationFrame.bind(window),t=[];let n=!1;window.requestAnimationFrame=e=>n?(t.push(e),0):i(e),window.hold=e=>{n=e,n||t.splice(0).forEach(o=>i(o))}})();
